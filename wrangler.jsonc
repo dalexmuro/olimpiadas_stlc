@@ -4,6 +4,9 @@
   "main": "src/worker.ts",
   "compatibility_date": "2025-03-01",
   "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true
+  },
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"
@@ -34,6 +37,9 @@
   "env": {
     "dev": {
       "name": "olimpiadas-stlc-dev",
+      "observability": {
+        "enabled": true
+      },
       "d1_databases": [
         {
           "binding": "DB",

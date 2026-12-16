@@ -7,7 +7,7 @@ import {
   parseVideoEmbedUrl,
   validatePromptBankInput,
   type PromptVoteValue,
-} from "@/lib/prompt-bank";
+} from "@/lib/prompt-bank-validation";
 
 interface PromptCommentItem {
   id: string;
