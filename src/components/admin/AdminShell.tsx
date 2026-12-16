@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { AdminMobileNav } from "@/components/admin/AdminMobileNav";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { PageReveal } from "@/components/layout/PageReveal";
@@ -26,11 +27,18 @@ export function AdminShell({ role, userName, children }: AdminShellProps) {
     <div className="flex min-h-screen flex-col justify-between bg-paper text-ink">
       <Navbar currentPath="/admin" userRole={role} userName={userName} />
 
-      <div className="container flex-1 py-12 sm:py-16">
+      <div className="container flex-1 py-8 sm:py-12 lg:py-16">
+        <AdminMobileNav
+          role={role}
+          sharedTabs={sharedTabs}
+          readOnlyForAdminTabs={readOnlyForAdminTabs}
+          superadminOnlyTabs={superadminOnlyTabs}
+        />
+
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <aside
             aria-label="Navegación de administración"
-            className="ta-admin-aside lg:col-span-3"
+            className="ta-admin-aside hidden lg:col-span-3 lg:block"
           >
             <div className="overflow-hidden rounded-[24px] border border-rule bg-surface shadow-card">
               <div className="p-5">
