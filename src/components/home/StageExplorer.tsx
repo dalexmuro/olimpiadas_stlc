@@ -88,22 +88,49 @@ export function StageExplorer() {
       id="etapas"
       data-gsap="panel"
       aria-labelledby="etapas-titulo"
-      className="ta-panel flex min-h-svh flex-col justify-center border-t border-rule pb-40 pt-24 sm:pb-44 sm:pt-28"
+      className="ta-panel border-t border-rule py-16 lg:flex lg:min-h-svh lg:flex-col lg:justify-center lg:pb-44 lg:pt-28"
     >
       <div data-gsap="panel-inner" className="container">
         <div
           data-gsap="stages-header"
-          className="mb-12 flex flex-wrap items-baseline justify-between gap-4 sm:mb-14"
+          className="mb-10 flex flex-wrap items-baseline justify-between gap-4 lg:mb-14"
         >
-        <h2 id="etapas-titulo">
-          Tres pasos, un solo <span className="ta-serif-italic">cuento</span>
-        </h2>
-        <span className="num text-xs font-semibold tracking-wide text-muted sm:text-sm">
-          {current.num} / 0{CONTEST_STAGES.length}
-        </span>
-      </div>
+          <h2 id="etapas-titulo">
+            Tres pasos, un solo <span className="ta-serif-italic">cuento</span>
+          </h2>
+          <span className="num hidden text-xs font-semibold tracking-wide text-muted sm:text-sm lg:inline">
+            {current.num} / 0{CONTEST_STAGES.length}
+          </span>
+        </div>
 
-      <div className="ta-index-grid">
+        {/* Mobile & Tablet (< 1024px): all 3 stages displayed directly for effortless native-scroll reading */}
+        <ol className="divide-y divide-rule border-y border-rule lg:hidden">
+          {CONTEST_STAGES.map((stage) => (
+            <li key={stage.stepLabel} className="py-7">
+              <div className="flex items-baseline gap-3">
+                <span
+                  className="num font-display text-sm font-bold text-accent-deep"
+                  aria-hidden="true"
+                >
+                  {stage.num}
+                </span>
+                <span className="text-xs font-semibold text-accent-deep">
+                  {stage.stepLabel}
+                </span>
+              </div>
+              <h3 className="mt-2 font-display text-2xl font-extrabold leading-tight tracking-display text-ink">
+                {stage.title}
+              </h3>
+              <p className="mt-2.5 text-base leading-relaxed text-ink-2">
+                {stage.description}
+              </p>
+            </li>
+          ))}
+        </ol>
+
+        {/* Desktop (>= 1024px): interactive 2-column editorial index + spotlight panel */}
+        <div className="hidden lg:block">
+        <div className="ta-index-grid">
         <div
           className="ta-index-list"
           role="tablist"
@@ -165,6 +192,7 @@ export function StageExplorer() {
           >
             {current.description}
           </p>
+        </div>
         </div>
         </div>
       </div>

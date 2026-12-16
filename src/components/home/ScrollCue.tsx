@@ -87,9 +87,15 @@ export function ScrollCue({ sections }: ScrollCueProps) {
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
+    const isDesktopPaged = window.matchMedia(
+      "(min-width: 1024px) and (pointer: fine)"
+    ).matches;
 
-    if (prefersReduced) {
-      target.scrollIntoView({ behavior: "auto", block: "start" });
+    if (prefersReduced || !isDesktopPaged) {
+      target.scrollIntoView({
+        behavior: prefersReduced ? "auto" : "smooth",
+        block: "start",
+      });
       return;
     }
 

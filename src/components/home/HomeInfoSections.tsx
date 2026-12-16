@@ -44,7 +44,7 @@ export function HomeInfoSections() {
       id="preguntas"
       data-gsap="panel"
       aria-labelledby="faq-titulo"
-      className="ta-panel flex min-h-svh flex-col justify-center border-t border-rule pb-40 pt-24 sm:pb-44 sm:pt-28"
+      className="ta-panel border-t border-rule py-16 lg:flex lg:min-h-svh lg:flex-col lg:justify-center lg:pb-44 lg:pt-28"
     >
       <div data-gsap="panel-inner" className="container">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">

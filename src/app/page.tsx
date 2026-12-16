@@ -152,7 +152,7 @@ export default async function HomePage() {
             id="inicio"
             data-gsap="panel"
             aria-label="Presentación del certamen"
-            className="ta-panel flex min-h-[calc(100svh-76px)] flex-col items-center justify-center pb-40 pt-6 text-center sm:pb-44 sm:pt-8"
+            className="ta-panel flex min-h-[calc(100svh-76px)] flex-col items-center justify-center pb-24 pt-6 text-center lg:pb-44 lg:pt-8"
           >
             <div
               data-gsap="panel-inner"
@@ -218,7 +218,7 @@ export default async function HomePage() {
           <section
             id="cierre"
             data-gsap="closing-section"
-            className="ta-panel flex min-h-[calc(100svh-210px)] flex-col justify-center border-t border-rule py-24 sm:py-28"
+            className="ta-panel border-t border-rule py-20 lg:flex lg:min-h-[calc(100svh-210px)] lg:flex-col lg:justify-center lg:py-28"
             aria-labelledby="cierre-titulo"
           >
             <div className="container flex flex-wrap items-end justify-between gap-8">
